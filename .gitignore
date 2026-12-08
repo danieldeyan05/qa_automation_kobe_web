@@ -1,0 +1,43 @@
+# ─────────── Credenciales y sesión (NUNCA al repo) ───────────
+.env
+.env.*
+!.env.example
+.auth/
+
+# ─────────── Artefactos de ejecución ───────────
+reporte.html
+evidencias/
+videos/
+recordings/
+test-results/
+playwright-report/
+*.log
+trace.zip
+
+# Grabaciones de codegen: fuente de verdad de los selectores, pero traen datos reales de la cuenta de pruebas
+# (correo, direcciones). Si se quieren versionar, anonimizarlas antes y quitar esta línea.
+grabaciones/
+
+# Respaldos locales de parches/limpiezas
+_respaldos/
+
+# Salida de la herramienta de grafo de código (se regenera sola)
+graphify-out/
+
+# Catálogo del menú para el modo manual (se regenera solo)
+.cache/
+
+# ─────────── Python ───────────
+venv/
+.venv/
+.venv-*/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# ─────────── Editor y sistema operativo ───────────
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+.DS_Store

@@ -1,0 +1,50 @@
+"""Contexto de corrida: cada script llama ctx.vincular(globals()) tras definir constantes."""
+from __future__ import annotations
+from pathlib import Path
+from typing import Any, Callable
+
+ProveedorOTP = Callable[[str, float, int], str]
+
+TIMEOUT_CORTO = 10_000
+TIMEOUT_NAV = 40_000
+TIMEOUT_PEDIDO = 60_000
+TIMEOUT_PASARELA = 90_000
+MAX_MODALES_INICIALES = 5
+ESPERA_PRIMER_MODAL = 10_000
+ESPERA_SIGUIENTE_MODAL = 2_000
+ESPERA_CIERRE_MODAL = 4_000
+ESPERA_FORMULARIO_REGISTRO = 15_000
+ESPERA_FORMULARIO_DOC = 8_000
+ESPERA_TERCER_NIVEL = 1_500
+SLOW_MO_MS = 0
+RUTA_SESION = Path(".auth/registrado.json")
+CARPETA_EVIDENCIAS = Path("evidencias")
+DIRECCION = PRODUCTO = CATEGORIA = URL_PRUEBA = NOMBRE_TEST = TITULO_TEST = ""
+AVISO_CARRITO = BOTON_NUEVO_CARRITO = ""
+PERSONALIZACION: dict = {}
+EXCLUIR_CATEGORIAS: list = []
+EXCLUIR_PRODUCTOS: list = []
+MAX_CASILLAS_ALEATORIAS = 2
+MAX_UNIDADES_ALEATORIAS = 3
+PRECIO_ESTRICTO = False
+UPSELL_TITULO = "¿Quieres mejorar tu orden?"
+UPSELL_OPCIONES = {"combo": "Hazlo un combo", "individual": "Mantener individual"}
+UPSELL_FIJO = "combo"
+SELECCION: dict = {}
+RUTA_CATALOGO = Path(".cache/catalogo_menu.json")
+extra: dict[str, Any] = {}
+
+_NOMBRES = ['TIMEOUT_CORTO', 'TIMEOUT_NAV', 'TIMEOUT_PEDIDO', 'TIMEOUT_PASARELA', 'MAX_MODALES_INICIALES', 'ESPERA_PRIMER_MODAL', 'ESPERA_SIGUIENTE_MODAL', 'ESPERA_CIERRE_MODAL', 'ESPERA_FORMULARIO_REGISTRO', 'ESPERA_FORMULARIO_DOC', 'ESPERA_TERCER_NIVEL', 'SLOW_MO_MS', 'RUTA_SESION', 'CARPETA_EVIDENCIAS', 'DIRECCION', 'PRODUCTO', 'CATEGORIA', 'AVISO_CARRITO', 'BOTON_NUEVO_CARRITO', 'PERSONALIZACION', 'EXCLUIR_CATEGORIAS', 'EXCLUIR_PRODUCTOS', 'MAX_CASILLAS_ALEATORIAS', 'MAX_UNIDADES_ALEATORIAS', 'PRECIO_ESTRICTO', 'UPSELL_TITULO', 'UPSELL_OPCIONES', 'UPSELL_FIJO', 'URL_PRUEBA', 'NOMBRE_TEST', 'TITULO_TEST', 'SELECCION', 'RUTA_CATALOGO']
+_EXTRA = (
+    "PRODUCTOS_FIJOS", "CANTIDAD_PRODUCTOS", "VALIDAR_MONTO_MENOR",
+    "ESCALON_MONTO_PAGO", "ESCALON_MONTO_MENOR", "PAGO",
+)
+
+
+def vincular(g: dict) -> None:
+    for nombre in _NOMBRES:
+        if nombre in g:
+            globals()[nombre] = g[nombre]
+    for nombre in _EXTRA:
+        if nombre in g:
+            extra[nombre] = g[nombre]
